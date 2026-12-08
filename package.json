@@ -1,0 +1,31 @@
+{
+  "name": "@indrava/mcp",
+  "version": "0.1.0",
+  "description": "stdio bridge to the Indrava remote MCP server: use `npx -y @indrava/mcp` in any MCP client",
+  "license": "MIT",
+  "keywords": ["indrava", "mcp", "model-context-protocol", "social-media", "scheduler"],
+  "homepage": "https://github.com/IndravaPosting/indrava-mcp#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/IndravaPosting/indrava-mcp.git" },
+  "bugs": { "url": "https://github.com/IndravaPosting/indrava-mcp/issues" },
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "indrava-mcp": "./dist/main.js" },
+  "main": "./dist/bridge.js",
+  "types": "./dist/bridge.d.ts",
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/main.js",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
